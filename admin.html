@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard – Mupiebeads.id</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-admin: #F8F9FC;
+            --bg-card: #FFFFFF;
+            --sidebar-bg: #2D2327;
+            --sidebar-hover: #45373D;
+            --primary: #FF7E9E;
+            --primary-hover: #F26388;
+            --primary-soft: #FFEAF0;
+            --primary-light: #FFF0F4;
+            --accent-green: #2EC4B6;
+            --accent-orange: #FF9F1C;
+            --accent-red: #E71D36;
+            --text-dark: #2B2D42;
+            --text-muted: #8D99AE;
+            --border-soft: #EAEFF4;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 25px rgba(255, 126, 158, 0.12);
+            --radius-md: 14px;
+            --radius-sm: 8px;
+            --transition: all 0.25s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-admin);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ===== ADMIN LAYOUT ===== */
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            color: #E2D9DC;
+            display: flex;
+            flex-direction: column;
+            padding: 24px 16px;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .sidebar-brand {
+            padding: 0 12px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 24px;
+        }
+
+        .sidebar-brand a {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #FF94B0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            color: #AFA2A7;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .sidebar-link:hover {
+            background: var(--sidebar-hover);
+            color: #fff;
+        }
+
+        .sidebar-link.active {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(255, 126, 158, 0.4);
+        }
+
+        .sidebar-footer {
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-view-store {
+            background: rgba(255, 255, 255, 0.08);
+            color: #E2D9DC;
+            text-align: center;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-view-store:hover {
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+        }
+
+        .btn-logout {
+            background: transparent;
+            color: #FF8787;
+            border: 1px solid rgba(255, 135, 135, 0.3);
+            padding: 9px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .btn-logout:hover {
+            background: #FF8787;
+            color: #fff;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 32px 40px;
+            overflow-y: auto;
+        }
+
+        .top-navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+
+        .page-title h2 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .page-title p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .admin-user-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            padding: 8px 16px;
+            border-radius: 50px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-soft);
+        }
+
+        .user-avatar-sm {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 22px 20px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.pink { background: var(--primary-soft); color: var(--primary); }
+        .stat-icon.green { background: #E6F8F5; color: var(--accent-green); }
+        .stat-icon.orange { background: #FFF4E5; color: var(--accent-orange); }
+        .stat-icon.blue { background: #E8F1FF; color: #3A86FF; }
+
+        .stat-info h5 {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .stat-info h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* Content Card */
+        .content-card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-soft);
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+
+        .card-header-actions {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-title h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .action-tools {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            padding: 9px 16px;
+            border: 1.5px solid var(--border-soft);
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            outline: none;
+            width: 220px;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+        }
+
+        .filter-select {
+            padding: 9px 14px;
+            border: 1.5px solid var(--border-soft);
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            outline: none;
+            background: #fff;
+            color: var(--text-dark);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        .btn-edit {
+            background: #EBF3FF;
+            color: #2B74E2;
+        }
+
+        .btn-edit:hover {
+            background: #2B74E2;
+            color: #fff;
+        }
+
+        .btn-delete {
+            background: #FFEBEF;
+            color: #E71D36;
+        }
+
+        .btn-delete:hover {
+            background: #E71D36;
+            color: #fff;
+        }
+
+        /* Table */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead {
+            background: #FAFBFD;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        th {
+            padding: 14px 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+
+        td {
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            border-bottom: 1px solid var(--border-soft);
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background: #FDFBFC;
+        }
+
+        .table-img {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            background: var(--primary-soft);
+        }
+
+        .badge-status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .badge-status.ready { background: #E6F8F5; color: #1B7A68; }
+        .badge-status.low { background: #FFF4E5; color: #C25E00; }
+        .badge-status.out { background: #ECEFF1; color: #546E7A; }
+
+        .badge-order-status {
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .badge-order-status.menunggu { background: #FFF4E5; color: #C25E00; }
+        .badge-order-status.diproses { background: #EBF3FF; color: #1A6DD9; }
+        .badge-order-status.dikirim { background: #F3E8FF; color: #7B2CBF; }
+        .badge-order-status.selesai { background: #E6F8F5; color: #1B7A68; }
+        .badge-order-status.dibatalkan { background: #FFEBEF; color: #E71D36; }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: var(--radius-md);
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: #F4F6F8;
+            border: none;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border-soft);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+
+        .img-preview-box {
+            width: 100%;
+            height: 140px;
+            border: 1.5px dashed var(--border-soft);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 8px;
+            background: #FAFBFD;
+        }
+
+        .img-preview-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Order Details Card View */
+        .order-item-chip {
+            display: inline-block;
+            background: #F1F4F9;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            margin: 2px 4px 2px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .admin-layout { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; }
+            .main-content { padding: 20px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .action-tools { width: 100%; }
+            .search-input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== MAIN ADMIN DASHBOARD ===== -->
+    <div id="adminApp" class="admin-layout" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <a href="admin.html">✨ Mupie Admin</a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li>
+                    <a class="sidebar-link active" onclick="switchAdminTab('products', this)">
+                        📦 Manajemen Produk & Stok
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar-link" onclick="switchAdminTab('orders', this)">
+                        🛒 Kelola Pesanan Masuk
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="index.html" target="_blank" class="btn-view-store">
+                    👁️ Lihat Toko Pembeli
+                </a>
+                <button class="btn-logout" onclick="handleAdminLogout()">
+                    🚪 Keluar (Logout)
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <div class="top-navbar">
+                <div class="page-title">
+                    <h2 id="currentTabTitle">📦 Manajemen Produk & Stok</h2>
+                    <p>Pantau data katalog, ketersediaan stok, dan transaksi masuk secara real-time.</p>
+                </div>
+                <div class="admin-user-pill">
+                    <div class="user-avatar-sm">A</div>
+                    <span style="font-size: 0.9rem; font-weight: 600;">Administrator</span>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon pink">📦</div>
+                    <div class="stat-info">
+                        <h5>Total Produk</h5>
+                        <h3 id="statTotalProducts">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">💰</div>
+                    <div class="stat-info">
+                        <h5>Total Pendapatan</h5>
+                        <h3 id="statTotalRevenue">Rp 0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue">🛒</div>
+                    <div class="stat-info">
+                        <h5>Pesanan Masuk</h5>
+                        <h3 id="statTotalOrders">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">⚠️</div>
+                    <div class="stat-info">
+                        <h5>Stok Habis / Menipis</h5>
+                        <h3 id="statLowStock">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 1: MANAJEMEN PRODUK (CRUD) -->
+            <div id="tabProducts" class="tab-pane">
+                <div class="content-card">
+                    <div class="card-header-actions">
+                        <div class="header-title">
+                            <h3>Daftar Produk Hama Beads</h3>
+                        </div>
+                        <div class="action-tools">
+                            <input type="text" id="searchProductInput" class="search-input" placeholder="🔍 Cari nama produk..." oninput="handleSearchProduct()">
+                            <select id="filterProductCategory" class="filter-select" onchange="handleSearchProduct()">
+                                <option value="all">Semua Kategori</option>
+                                <option value="keychain">Gantungan Kunci</option>
+                                <option value="saklar">Dekorasi Saklar</option>
+                                <option value="frame">Pajangan Frame</option>
+                                <option value="standee">Mini Standee</option>
+                            </select>
+                            <button onclick="openProductModal('add')" class="btn btn-primary">
+                                ➕ Tambah Produk
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Gambar</th>
+                                    <th>Nama Produk</th>
+                                    <th>Kategori</th>
+                                    <th>Harga</th>
+                                    <th>Stok</th>
+                                    <th>Status</th>
+                                    <th style="text-align: right;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productTableBody">
+                                <!-- Rendered by js/admin.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: KELOLA PESANAN -->
+            <div id="tabOrders" class="tab-pane" style="display: none;">
+                <div class="content-card">
+                    <div class="card-header-actions">
+                        <div class="header-title">
+                            <h3>Daftar Transaksi Pesanan Pelanggan</h3>
+                        </div>
+                        <div class="action-tools">
+                            <select id="filterOrderStatus" class="filter-select" onchange="renderOrdersTable()">
+                                <option value="all">Semua Status</option>
+                                <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
+                                <option value="Diproses">Diproses</option>
+                                <option value="Dikirim">Dikirim</option>
+                                <option value="Selesai">Selesai</option>
+                                <option value="Dibatalkan">Dibatalkan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID Order & Waktu</th>
+                                    <th>Data Pembeli</th>
+                                    <th>Rincian Item</th>
+                                    <th>Total Bayar</th>
+                                    <th>Status Pesanan</th>
+                                    <th style="text-align: right;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <!-- Rendered by js/admin.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===== MODAL TAMBAH / EDIT PRODUK (CRUD) ===== -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeProductModal()">✕</button>
+            <h3 id="productModalTitle" style="font-family:'Quicksand',sans-serif; margin-bottom:6px;">Tambah Produk Baru</h3>
+            <p style="font-size: 0.85rem; color:var(--text-muted); margin-bottom:20px;">Lengkapi data detail produk hama beads.</p>
+
+            <form id="productForm">
+                <input type="hidden" id="formProductId">
+
+                <div class="form-group">
+                    <label for="formProdName">Nama Produk *</label>
+                    <input type="text" id="formProdName" class="form-control" placeholder="Contoh: Keychain Karakter Mario" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="formProdCategory">Kategori *</label>
+                        <select id="formProdCategory" class="form-control">
+                            <option value="keychain">Gantungan Kunci</option>
+                            <option value="saklar">Dekorasi Saklar</option>
+                            <option value="frame">Pajangan Frame</option>
+                            <option value="standee">Mini Standee</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="formProdPrice">Harga (Rp) *</label>
+                        <input type="number" id="formProdPrice" class="form-control" placeholder="18500" min="0" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="formProdStock">Jumlah Stok (pcs) *</label>
+                        <input type="number" id="formProdStock" class="form-control" placeholder="10" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="formProdImagePreset">Pilihan Gambar Lokal</label>
+                        <select id="formProdImagePreset" class="form-control" onchange="handleImagePresetChange(this.value)">
+                            <option value="images/keychain1.jpeg">Keychain 1 (keychain1.jpeg)</option>
+                            <option value="images/keychain2.jpeg">Keychain 2 (keychain2.jpeg)</option>
+                            <option value="images/keychain3.jpeg">Keychain 3 (keychain3.jpeg)</option>
+                            <option value="images/keychain4.jpeg">Keychain 4 (keychain4.jpeg)</option>
+                            <option value="images/keychain5.jpeg">Keychain 5 (keychain5.jpeg)</option>
+                            <option value="images/saklar1.jpeg">Saklar 1 (saklar1.jpeg)</option>
+                            <option value="images/saklar2.jpeg">Saklar 2 (saklar2.jpeg)</option>
+                            <option value="images/frame1.jpeg">Frame 1 (frame1.jpeg)</option>
+                            <option value="images/bentuk1.jpeg">Bentuk 1 (bentuk1.jpeg)</option>
+                            <option value="images/bentuk2.jpeg">Bentuk 2 (bentuk2.jpeg)</option>
+                            <option value="images/bentuk3.jpeg">Bentuk 3 (bentuk3.jpeg)</option>
+                            <option value="custom">-- Input URL Gambar Lain --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" id="customImageInputGroup" style="display: none;">
+                    <label for="formProdImageCustom">URL Gambar Custom</label>
+                    <input type="text" id="formProdImageCustom" class="form-control" placeholder="https://contoh.com/gambar.jpg" oninput="updateImagePreview(this.value)">
+                </div>
+
+                <div class="form-group">
+                    <label>Pratinjau Gambar:</label>
+                    <div class="img-preview-box">
+                        <img id="modalImgPreview" src="images/keychain1.jpeg" alt="Preview Gambar">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="formProdDesc">Deskripsi Singkat</label>
+                    <textarea id="formProdDesc" rows="3" class="form-control" placeholder="Tuliskan keterangan bahan, ukuran, dan keunikan produk..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="btn" onclick="closeProductModal()" style="background:#e9ecef; flex:1;">Batal</button>
+                    <button type="submit" class="btn btn-primary" style="flex:2;">💾 Simpan Data Produk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
+

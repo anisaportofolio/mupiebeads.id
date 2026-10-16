@@ -1,33 +1,214 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Features - Mupiebeads</title>
+    <title>Features & Layanan – Mupiebeads.id</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-body: #FFF9FA;
+            --bg-card: #FFFFFF;
+            --primary: #FF7E9E;
+            --primary-hover: #F26388;
+            --primary-soft: #FFEAF0;
+            --text-dark: #372E32;
+            --text-muted: #7E6F74;
+            --border-soft: #F9DDE4;
+            --shadow-soft: 0 10px 30px rgba(255, 126, 158, 0.12);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .header {
+            position: sticky; top: 0;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(249, 221, 228, 0.6);
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 24px; gap: 20px;
+        }
+
+        .logo {
+            text-decoration: none; font-family: 'Quicksand', sans-serif;
+            font-size: 1.4rem; font-weight: 700; color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex; gap: 6px; list-style: none; align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none; color: var(--text-dark); font-weight: 500; font-size: 0.92rem;
+            padding: 6px 14px; border-radius: 8px; transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--primary); background: var(--primary-soft); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 9px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600;
+            text-decoration: none; cursor: pointer; transition: all 0.3s ease; border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 4px 15px rgba(255, 126, 158, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover); transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 126, 158, 0.4);
+        }
+
+        .mobile-toggle {
+            display: none; background: var(--primary-soft); border: 1.5px solid var(--border-soft);
+            width: 40px; height: 40px; border-radius: 10px; font-size: 1.2rem; color: var(--primary);
+            cursor: pointer; transition: all 0.3s ease; align-items: center; justify-content: center;
+        }
+
+        .mobile-toggle:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .mobile-toggle { display: flex; }
+            .nav-links {
+                position: absolute; top: 100%; left: 0; right: 0;
+                background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(16px);
+                flex-direction: column; padding: 16px 24px 20px; gap: 4px;
+                border-bottom: 1px solid rgba(249, 221, 228, 0.6);
+                box-shadow: 0 10px 30px rgba(255, 126, 158, 0.1);
+                display: none;
+            }
+            .nav-links.active { display: flex; }
+            .nav-links a { padding: 10px 14px; border-radius: 10px; font-size: 0.95rem; }
+            .btn { display: none; }
+        }
+
+        .container {
+            max-width: 1100px; margin: 60px auto; padding: 0 24px;
+        }
+
+        .page-header {
+            text-align: center; margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            font-family: 'Quicksand', sans-serif; font-size: 2.4rem; color: var(--text-dark); margin-bottom: 12px;
+        }
+
+        .page-header p {
+            color: var(--text-muted); font-size: 1.05rem;
+        }
+
+        .features-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;
+        }
+
+        .feature-box {
+            background: #fff; border: 1px solid var(--border-soft);
+            border-radius: var(--radius-lg); padding: 36px 28px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem; margin-bottom: 16px; display: inline-block;
+        }
+
+        .feature-box h3 {
+            font-family: 'Quicksand', sans-serif; font-size: 1.25rem; margin-bottom: 10px; color: var(--text-dark);
+        }
+
+        .feature-box p {
+            font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;
+        }
+
+        .footer {
+            background: #2D2327; color: #AFA2A7; padding: 40px 24px; text-align: center; font-size: 0.88rem;
+            margin-top: 80px;
+        }
+    </style>
 </head>
 <body>
-     <nav>
-        <ul>
-            <li>
-                <a href="index.htm">Home</a>
-            </li>
-            <li>
-                <a href="#">Features></a>
-            </li>
-             <li>
-                <a href="#">Catalog</a>
-            </li>
-             <li>
-                <a href="#">Buy</a>
-            </li>
-             <li>
-                <a href="#">Sign In/Log In</a>
-            </li>
-        </ul>
-    </nav>
-<!-- footer -->
-<footer>
-    <p>© 2026 CV.Multi Unggul Prima Interkrasi Evolusi. All Rights Reserved.</p>
-</footer> 
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">✨ mupiebeads.id</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="index.html#katalog">Katalog Produk</a></li>
+                <li><a href="index.html#custom">Custom Order</a></li>
+            </ul>
+            <a href="index.html#katalog" class="btn btn-primary">Belanja Sekarang</a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Buka Menu">☰</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Fitur & Keunggulan Layanan</h1>
+            <p>Ketahui bagaimana kami mewujudkan kreasi seni manik terbaik untuk Anda.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-box">
+                <span class="feature-icon">✨</span>
+                <h3>Presisi Handmade Tinggi</h3>
+                <p>Menggunakan perpaduan teknik penyusunan manik manual dan setrika bertingkat agar hasil lelehan rata, tidak mudah lepas, dan tetap detail.</p>
+            </div>
+            <div class="feature-box">
+                <span class="feature-icon">🎨</span>
+                <h3>Custom Desain Bebas</h3>
+                <p>Cukup kirimkan gambar referensi piksel, logo komunitas, atau karakter game kesukaan Anda, kami buatkan simulasi polanya sebelum dirangkai.</p>
+            </div>
+            <div class="feature-box">
+                <span class="feature-icon">📦</span>
+                <h3>Stok Real-time & Checkout Mudah</h3>
+                <p>Sistem belanja interaktif dengan informasi stok terintegrasi dan direct order ke WhatsApp untuk konfirmasi yang cepat dan aman.</p>
+            </div>
+            <div class="feature-box">
+                <span class="feature-icon">🛡️</span>
+                <h3>Bahan Food-Grade Non-Toxic</h3>
+                <p>Manik plastik yang digunakan telah tersertifikasi aman untuk segala usia, tidak berbau tajam, dan warnanya awet tidak mudah pudar.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 CV. Multi Unggul Prima Interkrasi Evolusi. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
 </body>
 </html>

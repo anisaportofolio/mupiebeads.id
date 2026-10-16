@@ -1,180 +1,1785 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Halaman mupiebeads.id</title>
+    <title>Mupiebeads.id – Hama Beads Handmade & Custom Pixel Art</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Quicksand:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* Palette Pastel Pink & Pure White */
+            --bg-body: #FFF9FA;
+            --bg-card: #FFFFFF;
+            --primary: #FF7E9E;
+            --primary-hover: #F26388;
+            --primary-soft: #FFEAF0;
+            --primary-light: #FFF0F4;
+            --accent-purple: #B28DFF;
+            --accent-green: #2EC4B6;
+            --accent-orange: #FF9F1C;
+            --accent-red: #E71D36;
+            --text-dark: #372E32;
+            --text-muted: #7E6F74;
+            --border-soft: #F9DDE4;
+            --shadow-soft: 0 10px 30px rgba(255, 126, 158, 0.12);
+            --shadow-hover: 0 16px 36px rgba(255, 126, 158, 0.22);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVBAR ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(249, 221, 228, 0.6);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            box-shadow: 0 4px 20px rgba(255, 126, 158, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-badge {
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.92rem;
+            padding: 6px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 60%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-sm {
+            padding: 7px 14px;
+            font-size: 0.85rem;
+            border-radius: 50px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(255, 126, 158, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--primary);
+            border: 1.5px solid var(--border-soft);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-pink {
+            background: transparent;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
+
+        .btn-outline-pink:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-disabled {
+            background: #e9ecef;
+            color: #adb5bd;
+            cursor: not-allowed;
+            border: 1px solid #ced4da;
+        }
+
+        .btn-cart-nav {
+            position: relative;
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            transition: var(--transition);
+        }
+
+        .btn-cart-nav:hover {
+            background: #fff;
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 126, 158, 0.15);
+        }
+
+        .cart-badge-count {
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.7rem;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            border: 2px solid #fff;
+            transition: var(--transition);
+        }
+
+        .btn-cart-nav:hover .cart-badge-count {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary-soft);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: var(--primary-soft);
+            border: 1.5px solid var(--border-soft);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-toggle:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .mobile-toggle.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding: 60px 24px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-soft);
+        }
+
+        .hero-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            color: var(--primary);
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            max-width: 520px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .stat-item h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .hero-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .hero-gallery-card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 2px solid #fff;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+
+        .hero-gallery-card:nth-child(1) {
+            transform: translateY(20px);
+        }
+
+        .hero-gallery-card:nth-child(2) {
+            transform: translateY(-10px);
+        }
+
+        .hero-gallery-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .hero-gallery-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ===== FEATURES / KEUNGGULAN ===== */
+        .section-features {
+            background: #fff;
+            padding: 80px 24px;
+            border-top: 1px solid var(--border-soft);
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 48px;
+        }
+
+        .section-subtitle {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--bg-body);
+            border: 1px solid var(--border-soft);
+            padding: 32px 24px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            background: #fff;
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ===== KATALOG PRODUK DINAMIS ===== */
+        .section-catalog {
+            padding: 90px 24px;
+        }
+
+        .filter-tags {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: #fff;
+            border: 1.5px solid var(--border-soft);
+            color: var(--text-muted);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(255, 126, 158, 0.25);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 28px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-soft);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .product-card.card-out-of-stock {
+            opacity: 0.85;
+            background: #FCFAFA;
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            background: #FFF0F4;
+            height: 230px;
+            overflow: hidden;
+        }
+
+        .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img-wrapper img {
+            transform: scale(1.06);
+        }
+
+        /* Stock Badges */
+        .badge-stock {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .badge-stock.ready {
+            background: rgba(255, 255, 255, 0.95);
+            color: #2a9d8f;
+            border: 1px solid rgba(42, 157, 143, 0.3);
+        }
+
+        .badge-stock.low {
+            background: #FFF3E0;
+            color: #E65100;
+            border: 1px solid #FFB74D;
+        }
+
+        .badge-stock.out {
+            background: #ECEFF1;
+            color: #546E7A;
+            border: 1px solid #CFD8DC;
+        }
+
+        .product-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .product-desc-short {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border-soft);
+            gap: 10px;
+        }
+
+        .product-price {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .product-actions-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ===== CUSTOM ORDER BANNER ===== */
+        .section-custom {
+            padding: 0 24px 90px;
+        }
+
+        .custom-box {
+            background: linear-gradient(135deg, #FFF0F4 0%, #FFE3EC 100%);
+            border: 2px dashed var(--primary);
+            border-radius: var(--radius-lg);
+            padding: 48px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .custom-content h3 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.3rem);
+            color: var(--text-dark);
+            margin-bottom: 14px;
+        }
+
+        .custom-content p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 24px;
+        }
+
+        .custom-steps {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 2px 10px rgba(255, 126, 158, 0.08);
+        }
+
+        .step-badge {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .step-item span {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .section-testimonials {
+            background: #fff;
+            padding: 90px 24px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+        }
+
+        .testi-card {
+            background: var(--bg-body);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: var(--transition);
+        }
+
+        .testi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .rating-stars {
+            color: #FFA41C;
+            font-size: 1.1rem;
+        }
+
+        .testi-text {
+            color: var(--text-dark);
+            font-size: 0.92rem;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        .testi-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .user-info h5 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .user-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== SHOPPING CART DRAWER ===== */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 1998;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -6px 0 30px rgba(0, 0, 0, 0.15);
+            z-index: 1999;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-body);
+        }
+
+        .cart-header h3 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px;
+            transition: var(--transition);
+        }
+
+        .btn-close-cart:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .cart-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cart-item-row {
+            display: flex;
+            gap: 14px;
+            padding: 12px;
+            background: var(--bg-body);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-soft);
+        }
+
+        .cart-item-img {
+            width: 68px;
+            height: 68px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            background: #FFF0F4;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-item-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .cart-item-price {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .cart-item-stock-info {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+
+        .qty-control {
+            display: inline-flex;
+            align-items: center;
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            width: 28px;
+            height: 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .qty-btn:hover:not(:disabled) {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .qty-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .qty-val {
+            padding: 0 8px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .btn-remove-item {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+
+        .btn-remove-item:hover {
+            opacity: 1;
+            transform: scale(1.15);
+        }
+
+        .cart-empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .cart-empty-state span {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .cart-footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border-soft);
+            background: var(--bg-body);
+        }
+
+        .cart-total-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .cart-total-row span {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .cart-total-row strong {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* ===== MODAL CHECKOUT & SUCCESS ===== */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 32px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-soft);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--bg-body);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .modal-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .modal-subtitle {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 16px;
+            border: 1.5px solid var(--border-soft);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+            background: var(--bg-body);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+
+        .checkout-summary-box {
+            background: var(--primary-soft);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .checkout-summary-box h5 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .summary-item-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .summary-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--primary);
+            padding-top: 10px;
+            margin-top: 10px;
+            border-top: 1px dashed rgba(255, 126, 158, 0.4);
+        }
+
+        /* Success Modal */
+        .success-box {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .success-icon {
+            font-size: 3.8rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .order-badge-pill {
+            display: inline-block;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        /* ===== TOAST NOTIFICATION ===== */
+        .mupie-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #2D2327;
+            color: #fff;
+            padding: 14px 22px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 3000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .mupie-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mupie-toast.warning {
+            background: #C25E00;
+        }
+
+        .mupie-toast.success {
+            background: #1B7A68;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #2D2327;
+            color: #E2D9DC;
+            padding: 70px 24px 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.2fr;
+            gap: 48px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand .logo {
+            color: #FF94B0;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            color: #AFA2A7;
+            line-height: 1.7;
+            max-width: 320px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-col a {
+            color: #AFA2A7;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: #FF94B0;
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            font-size: 0.85rem;
+            color: #8C7F84;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-desc {
+                margin: 0 auto 32px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .custom-box {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.97);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                flex-direction: column;
+                padding: 16px 24px 20px;
+                gap: 4px;
+                border-bottom: 1px solid rgba(249, 221, 228, 0.6);
+                box-shadow: 0 10px 30px rgba(255, 126, 158, 0.1);
+                display: none;
+                animation: slideDown 0.25s ease;
+            }
+
+            @keyframes slideDown {
+                from { opacity: 0; transform: translateY(-8px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 10px 14px;
+                border-radius: 10px;
+                font-size: 0.95rem;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .nav-actions .btn:not(.btn-cart-nav) {
+                display: none;
+            }
+
+            .nav-actions {
+                gap: 8px;
+            }
+
+            .btn-cart-nav {
+                padding: 8px 14px;
+                font-size: 0.85rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .cart-drawer {
+                max-width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<!-- Navigasi Atas-->
-    <nav>
-        <ul>
-             <li>
-                <a href="#"> <b>mupiebeads</b> </a>
-            </li>
-            <li>
-                <a href="#"> <b>Beranda</b> </a>
-            </li>
-            <li>
-                <a href="features.htm"> <b>Katalog Ready</b> </a>
-            </li>
-             <li>
-                <a href="#"> <b>Custom Order</b> </a>
-            </li>
-             <li>
-                <a href="#"> <b>Testimoni</b> </a>
-            </li>
-             <li>
-                <a href="#"> <b>Sign In</b> </a>
-            </li>
-        </ul>
-    </nav>
 
-<!--section1-->
-<section>
-      <h1>Bikin Karakter Favoritmu Jadi Nyata dengan Hama Beads!</h1>
-      <h3>Tersedia berbagai pilihan karakter lucu ready stock, atau request custom desain sesukamu.</h3>
-</section>
+    <!-- ===== HEADER & NAVBAR ===== -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                ✨ mupiebeads<span class="logo-badge">.id</span>
+            </a>
 
-<!--section2-->
-<section>
-      <h1>Kenapa Memilih Mupiebeads?</h1>
-      <ol>
-        <li>
-            🎨 100% Handmade & Rapi
-        </li>
-        <li> 
-            ✨ Bisa Custom Suka-Suka
-        </li>
-        <li> 
-            🎁 Cocok untuk Kado/Gantungan Kunci
-        </li>
-      </ol>
-</section>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">Beranda</a></li>
+                <li><a href="#keunggulan">Tentang Kami</a></li>
+                <li><a href="#katalog">Katalog Ready</a></li>
+                <li><a href="#custom">Custom Order</a></li>
+                <li><a href="#testimoni">Testimoni</a></li>
+            </ul>
 
+            <div class="nav-actions">
+                <!-- Cart Trigger Button -->
+                <button type="button" class="btn-cart-nav" onclick="openCartDrawer()" title="Buka Keranjang Belanja">
+                    🛒 Keranjang
+                    <span id="cartBadgeCount" class="cart-badge-count" style="display:none;">0</span>
+                </button>
+                <a href="#katalog" class="btn btn-primary">Belanja Sekarang</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Buka Menu">
+                <span class="toggle-icon">☰</span>
+            </button>
+        </div>
+    </header>
 
-<!--section3-->
-<section>
-      <h1>Pengumuman - Pengumuman, Ini LHOO Yang Ready Stock!!??</h1>
-        <img height="200" src="images/keychain1.jpeg" alt="">
-        <ol>
-            <li>
-                🎨 100% Handmade & Rapi
-            </li>
-            <li> 
-                ✨ Bisa Custom Suka-Suka
-            </li>
-            <li> 
-                🎁 Cocok untuk Kado/Gantungan Kunci
-            </li>
-        </ol>
-</section>
+    <!-- ===== HERO SECTION ===== -->
+    <main>
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <div class="hero-tag">🌸 100% Handmade & Premium Beads</div>
+                <h1 class="hero-title">
+                    Wujudkan Karakter Favoritmu dalam Sentuhan <span>Pixel Art</span> Lucu!
+                </h1>
+                <p class="hero-desc">
+                    Mupiebeads menghadirkan kreasi Hama Beads berkualitas tinggi untuk gantungan kunci, frame dekorasi,
+                    hingga pernak-pernik saklar lucu. Cek stok siap kirim atau request custom desain sesukamu!
+                </p>
+                <div class="hero-buttons">
+                    <a href="#katalog" class="btn btn-primary">🛍️ Lihat Koleksi Ready</a>
+                    <a href="#custom" class="btn btn-outline">✏️ Request Custom</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h4>500+</h4>
+                        <p>Karya Terkirim</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>100%</h4>
+                        <p>Handmade Rapi</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>4.9 ★</h4>
+                        <p>Rating Pelanggan</p>
+                    </div>
+                </div>
+            </div>
 
+            <div class="hero-gallery">
+                <div class="hero-gallery-card">
+                    <img src="images/keychain1.jpeg" alt="Keychain Hama Beads 1">
+                </div>
+                <div class="hero-gallery-card">
+                    <img src="images/keychain2.jpeg" alt="Keychain Hama Beads 2">
+                </div>
+                <div class="hero-gallery-card">
+                    <img src="images/frame1.jpeg" alt="Frame Hama Beads">
+                </div>
+                <div class="hero-gallery-card">
+                    <img src="images/saklar1.jpeg" alt="Dekorasi Saklar Hama Beads">
+                </div>
+            </div>
+        </section>
 
+        <!-- ===== KEUNGGULAN SECTION ===== -->
+        <section class="section-features" id="keunggulan">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-subtitle">Mengapa Memilih Kami</span>
+                    <h2 class="section-title">Sentuhan Kualitas di Setiap Butir Manik</h2>
+                    <p class="section-desc">Kami memastikan setiap produk tidak hanya manis dilihat tetapi juga awet dan
+                        kuat digunakan sehari-hari.</p>
+                </div>
 
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3>100% Handmade & Rapi</h3>
+                        <p>Disusun satu per satu dengan teliti dan dipresisi sempurna agar lelehan bead merekat kuat
+                            tanpa merusak estetika desain.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">✨</div>
+                        <h3>Bisa Custom Suka-Suka</h3>
+                        <p>Punya karakter anime, game, atau logo impian? Kirimkan fotonya dan kami ubah menjadi pixel
+                            beads yang unik.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎁</div>
+                        <h3>Packaging Cantik & Aman</h3>
+                        <p>Setiap paket dikemas manis dengan packaging estetik, sangat siap dijadikan hadiah untuk
+                            sahabat atau orang tersayang.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💖</div>
+                        <h3>Bahan Premium Tahan Lama</h3>
+                        <p>Menggunakan manik berkualitas yang tidak mudah patah, tahan air, dan warnanya tetap cerah
+                            berkilau.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <!-- ===== KATALOG READY STOCK (DINAMIS DARI DATA STORE) ===== -->
+        <section class="section-catalog" id="katalog">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-subtitle">Koleksi Terpopuler</span>
+                    <h2 class="section-title">Katalog Produk Pilihan</h2>
+                    <p class="section-desc">Pilih produk favoritmu. Stok diperbarui secara langsung dan siap dikirim ke
+                        rumahmu!</p>
+                </div>
 
+                <div class="filter-tags">
+                    <button class="filter-btn active" onclick="filterCategory('all', this)">Semua Produk</button>
+                    <button class="filter-btn" onclick="filterCategory('keychain', this)">Gantungan Kunci</button>
+                    <button class="filter-btn" onclick="filterCategory('saklar', this)">Dekorasi Saklar</button>
+                    <button class="filter-btn" onclick="filterCategory('frame', this)">Pajangan Frame</button>
+                    <button class="filter-btn" onclick="filterCategory('standee', this)">Mini Standee</button>
+                </div>
 
+                <!-- Grid Produk Dinamis yang di-render oleh js/store.js -->
+                <div class="products-grid" id="dynamicProductGrid">
+                    <!-- Loading skeleton / fallback -->
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                        <p style="color: var(--text-muted);">Memuat katalog produk...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <!-- ===== CUSTOM ORDER SECTION ===== -->
+        <section class="section-custom" id="custom">
+            <div class="section-container">
+                <div class="custom-box">
+                    <div class="custom-content">
+                        <span class="section-subtitle">Layanan Khusus</span>
+                        <h3>Ingin Desain Karakter Sendiri?</h3>
+                        <p>Kami melayani custom order mulai dari karakter game, inisial nama, hingga souvenir
+                            event/komunitas dalam jumlah banyak.</p>
+                        <a href="https://wa.me/6281234567890?text=Halo%20mupiebeads.id,%20saya%20ingin%20konsultasi%20custom%20order"
+                            target="_blank" class="btn btn-primary">Konsultasi Desain Gratis 💬</a>
+                    </div>
+                    <div class="custom-steps">
+                        <div class="step-item">
+                            <div class="step-badge">1</div>
+                            <span>Kirimkan gambar referensi atau ide karakter ke WhatsApp</span>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-badge">2</div>
+                            <span>Kami buatkan preview pola pixel & estimasi harga</span>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-badge">3</div>
+                            <span>Proses perangkaian & penyetrikaan rapi</span>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-badge">4</div>
+                            <span>Pesanan dikemas cantik dan dikirim ke lokasimu</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <!-- ===== TESTIMONI SECTION ===== -->
+        <section class="section-testimonials" id="testimoni">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-subtitle">Ulasan Pembeli</span>
+                    <h2 class="section-title">Apa Kata Mereka?</h2>
+                    <p class="section-desc">Kebahagiaan pelanggan adalah prioritas utama setiap karya yang kami buat.
+                    </p>
+                </div>
 
+                <div class="testimonials-grid">
+                    <div class="testi-card">
+                        <div class="rating-stars">★★★★★</div>
+                        <p class="testi-text">"Suka banget sama gantungan kuncinya! Rapi parah, warnanya pastel manis
+                            banget sesuai foto. Packingnya juga super aman bubble wrap tebal."</p>
+                        <div class="testi-user">
+                            <div class="user-avatar">A</div>
+                            <div class="user-info">
+                                <h5>Adinda Putri</h5>
+                                <p>Surabaya • Pembeli Terverifikasi</p>
+                            </div>
+                        </div>
+                    </div>
 
+                    <div class="testi-card">
+                        <div class="rating-stars">★★★★★</div>
+                        <p class="testi-text">"Request custom karakter game kesukaan hasilnya mirip banget! Sellernya
+                            ramah pol dan pengerjaannya cepet. Bakal order lagi buat kado ultah."</p>
+                        <div class="testi-user">
+                            <div class="user-avatar">R</div>
+                            <div class="user-info">
+                                <h5>Rian Pratama</h5>
+                                <p>Bandung • Custom Order</p>
+                            </div>
+                        </div>
+                    </div>
 
-<!-- 
-          <p>Apa itu?! <b>Hama beads</b> <br> adalah sejenis manik-manik plastik kecil berbentuk silinder yang dapat dirangkai dan disatukan menggunakan panas setrika (fuse beads) untuk membentuk pola seni piksel atau kerajinan tangan.</p>
+                    <div class="testi-card">
+                        <div class="rating-stars">★★★★★</div>
+                        <p class="testi-text">"Cover saklarnya bikin kamar makin aesthetic dan gemes! Kualitas
+                            plastiknya padat dan sambungannya kokoh. Sukses selalu mupiebeads!"</p>
+                        <div class="testi-user">
+                            <div class="user-avatar">N</div>
+                            <div class="user-info">
+                                <h5>Nabila Syifa</h5>
+                                <p>Jakarta • Pembeli Terverifikasi</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
-        <h3>Cara Kerja dan Penggunaan</h3>
-        <ol>
-            <li><b>Penyusunan Pola</b>
+    <!-- ===== CART DRAWER (SLIDE-IN) ===== -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCartDrawer()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>🛍️ Keranjang Belanja</h3>
+            <button class="btn-close-cart" onclick="closeCartDrawer()" title="Tutup Keranjang">✕</button>
+        </div>
+        <div class="cart-body" id="cartItemsContainer">
+            <!-- Items rendered by js/store.js -->
+        </div>
+        <div class="cart-empty-state" id="emptyCartMsg" style="display:none;">
+            <span>🧺</span>
+            <h4>Keranjang Masih Kosong</h4>
+            <p>Yuk pilih hama beads karakter favoritmu sekarang!</p>
+            <br>
+            <button onclick="closeCartDrawer()" class="btn btn-sm btn-primary">Mulai Belanja</button>
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-total-row">
+                <span>Total Belanja:</span>
+                <strong id="cartTotalPrice">Rp 0</strong>
+            </div>
+            <button onclick="openCheckoutModal()" class="btn btn-primary"
+                style="width: 100%; justify-content: center; padding: 12px;">
+                Lanjut ke Checkout ➜
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== MODAL CHECKOUT / PEMBELIAN ===== -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCheckoutModal()">✕</button>
+            <h3 class="modal-title">Form Pemesanan Produk</h3>
+            <p class="modal-subtitle">Lengkapi data pengiriman Anda dengan benar untuk memproses pesanan.</p>
+
+            <div class="checkout-summary-box">
+                <h5>Ringkasan Pesanan:</h5>
+                <div id="checkoutSummaryItems"></div>
+                <div class="summary-total-row">
+                    <span>Total Pembayaran:</span>
+                    <span id="checkoutSummaryTotal">Rp 0</span>
+                </div>
+            </div>
+
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="custName">Nama Lengkap *</label>
+                    <input type="text" id="custName" class="form-control" placeholder="Contoh: Anisa Maharani" required>
+                </div>
+                <div class="form-group">
+                    <label for="custPhone">No. WhatsApp / HP Aktif *</label>
+                    <input type="tel" id="custPhone" class="form-control" placeholder="Contoh: 081234567890" required>
+                </div>
+                <div class="form-group">
+                    <label for="custAddress">Alamat Lengkap Pengiriman *</label>
+                    <textarea id="custAddress" rows="3" class="form-control"
+                        placeholder="Nama Jalan, RT/RW, Kelurahan, Kecamatan, Kota & Kode Pos" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="custPayment">Metode Pembayaran *</label>
+                    <select id="custPayment" class="form-control">
+                        <option value="Transfer Bank BCA/Mandiri">Transfer Bank (BCA / Mandiri)</option>
+                        <option value="QRIS (GoPay/OVO/ShopeePay/DANA)">QRIS (GoPay / OVO / ShopeePay / DANA)</option>
+                        <option value="COD / Bayar di Tempat">COD (Bayar di Tempat)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="custNotes">Catatan Tambahan (Opsional)</label>
+                    <input type="text" id="custNotes" class="form-control"
+                        placeholder="Warna cadangan, request kartu ucapan, dll.">
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="btn btn-outline" onclick="closeCheckoutModal()"
+                        style="flex:1;">Batal</button>
+                    <button type="submit" class="btn btn-primary" style="flex:2;">Buat Pesanan Sekarang ✨</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== MODAL SUKSES ORDER ===== -->
+    <div class="modal" id="orderSuccessModal">
+        <div class="modal-content" style="text-align: center;">
+            <div class="success-box">
+                <span class="success-icon">🎉</span>
+                <h3 class="modal-title">Pesanan Berhasil Dibuat!</h3>
+                <p class="modal-subtitle">Terima kasih telah berbelanja di Mupiebeads.id</p>
+                <div class="order-badge-pill">
+                    ID Pesanan: <span id="successOrderId">#ORD-000000</span>
+                </div>
+                <p style="font-size: 0.92rem; color: var(--text-dark); margin-bottom: 20px;">
+                    Total yang harus dibayar: <strong id="successOrderTotal" style="color:var(--primary);">Rp 0</strong>
+                </p>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px;">
+                    Klik tombol di bawah ini untuk mengirim detail pesanan ke WhatsApp Admin agar pesananmu segera
+                    diproses dan dikirim!
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <a id="btnConfirmWA" href="#" target="_blank" class="btn btn-primary"
+                        style="width: 100%; padding: 12px;">
+                        💬 Konfirmasi via WhatsApp
+                    </a>
+                    <button type="button" class="btn btn-outline" onclick="closeSuccessModal()" style="width: 100%;">
+                        Kembali ke Beranda
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">✨ mupiebeads.id</a>
+                <p>Spesialis kerajinan tangan Hama Beads dan pixel art lucu berkualitas premium. Menyediakan ready stock
+                    dan custom request sesuai imajinasimu.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigasi</h4>
                 <ul>
-                    <li>
-                    Manik-manik disusun satu per satu di atas papan pasak (pegboard) mengikuti pola atau desain gambar tertentu.
-                    </li>
+                    <li><a href="#hero">Beranda</a></li>
+                    <li><a href="#keunggulan">Tentang Kami</a></li>
+                    <li><a href="#katalog">Katalog Produk</a></li>
+                    <li><a href="#custom">Custom Order</a></li>
                 </ul>
-            </li>
-            <li><b>Penyetrikaan</b>
-                <ul>
-                    <li>
-                    Desain yang sudah tersusun ditutup dengan kertas khusus, lalu disetrika dengan panas sedang agar ujung manik-manik meleleh dan saling menempel.
-                    </li>
-                </ul>
-            </li>
-            <li><b>Hasil Akhir</b>
-                <ul>
-                    <li>
-                     Setelah dingin, seluruh pola dapat dilepaskan dari papan sebagai satu kesatuan objek yang kokoh.
-                    </li>
-                </ul>
-            </li>
-        </ol>
-</section>
-Selanjutnya 
-<section>
-        <H3>Fungsi dan Kegunaan</H3>
-          <ol>
-            <li><b>Kerajinan Tangan</b>
-                <ul>
-                    <li>
-                    Hasil karya yang sudah disetrika dapat dilepas dari papan dan dijadikan gantungan kunci, jepitan rambut, hiasan magnet kulkas, atau pajangan.
-                    </li>
-                </ul>
-            </li>
-            <li><b>Mainan Edukasi</b>
-                <ul>
-                    <li>
-                     Sangat bagus untuk melatih koordinasi tangan dan mata, ketelitian, kesabaran, serta kreativitas anak-anak maupun orang dewasa
-                    </li>
-                </ul>
-            </li>
-         </ol>
-</section>
-<section>
- <h4>Katalog Kami :</h4>
-    <ol>
-        <li>Bentuk</li>
-            <ul><li>Keychain</li></ul>
-            <img height="250px" src="images/keychain1.jpeg" alt="">, <img height="250px" src="images/keychain2.jpeg" alt="">
-            <ul><li>Frame</li></ul>
-              <img height="200px" src="images/saklar1.jpeg" alt="">, <img height="200px" src="images/saklar2.jpeg" alt="">
-        <li>Ukuran</li>
-            <ul>kecil</ul>
-            <ul>besar</ul>
-    </ol>
-<table>
-	<tr> <!--table row -->
-	    <th> <!-- table header
-		nama item
-		</th>
-		<th>
-		harga
-		</th>
-</tr>
-	<tr>
-		<td> <!-- anak dari th -->
-			<!-- <ul>
-				<li>
-				18.500
-				</li>
-				<li>
-				19.000
-				</li><section>
-      <h1>Bikin Karakter Favoritmu Jadi Nyata dengan Hama Beads!</h1>
-      <h3>Tersedia berbagai pilihan karakter lucu ready stock, atau request custom desain sesukamu.</h3>
-</section>
-			</ul>
-		</td>
-		<td>
-		keychain kecil 
-		</td>
-	</tr>
-</table>
-         <h2>Ingin tahu lebih lanjut?</h2> 
-         <h5><p>Kunjungi halaman berikut- <a href="https://docs.google.com/document/d/1bXkx0QcP6xYohhVH8WzKNJgx6xNVznKDyNIOHCIwe90/edit?tab=t.0"> <b>mupiebeads.id</b></a></p></h5>
-</th> -->
+            </div>
 
-<!-- footer -->
-<footer>
-    <p>© 2026 CV.Multi Unggul Prima Interkrasi Evolusi. All Rights Reserved.</p>
-</footer> 
+            <div class="footer-col">
+                <h4>Kategori</h4>
+                <ul>
+                    <li><a href="#katalog">Gantungan Kunci</a></li>
+                    <li><a href="#katalog">Cover Saklar</a></li>
+                    <li><a href="#katalog">Frame Pajangan</a></li>
+                    <li><a href="#custom">Custom Souvenir</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Hubungi Kami</h4>
+                <ul>
+                    <li><a href="https://wa.me/+6285136844626" target="_blank">📱 WhatsApp: +62 851-3684-4626</a></li>
+                    <li><a href="#">📸 Instagram: @mupiebeads.id</a></li>
+                    <li><a href="#">📍 Sidoarjo, Jawa Timur</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 CV. Multi Unggul Prima Interkrasi Evolusi (mupiebeads.id). All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script>
+        // Toggle Mobile Nav
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileToggle.classList.toggle('active');
+                mobileToggle.setAttribute('aria-label',
+                    navLinks.classList.contains('active') ? 'Tutup Menu' : 'Buka Menu'
+                );
+            });
+        }
+
+        // Close Mobile Nav on Link Click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileToggle.classList.remove('active');
+            });
+        });
+
+        // Header shadow on scroll
+        const header = document.querySelector('.header');
+        if (header) {
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('scrolled', window.scrollY > 10);
+            }, { passive: true });
+        }
+    </script>
 </body>
+
 </html>

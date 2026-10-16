@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin – Mupiebeads.id</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Quicksand:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #FF7E9E;
+            --primary-hover: #F26388;
+            --primary-soft: #FFEAF0;
+            --primary-light: #FFF0F4;
+            --text-dark: #372E32;
+            --text-muted: #7E6F74;
+            --border-soft: #F9DDE4;
+            --shadow-md: 0 10px 25px rgba(255, 126, 158, 0.12);
+            --shadow-lg: 0 20px 50px rgba(255, 126, 158, 0.15);
+            --radius-md: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FFF0F4 0%, #F5F7FB 50%, #FFEAF0 100%);
+            padding: 24px;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(255, 126, 158, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(46, 196, 182, 0.06) 0%, transparent 50%);
+            animation: floatBg 20s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes floatBg {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(-5%, 3%) rotate(3deg);
+            }
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 420px;
+            animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 44px 36px 36px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 126, 158, 0.15);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), #2EC4B6, var(--primary));
+            background-size: 200% 100%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .login-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--primary-soft);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.6rem;
+            border: 2px solid rgba(255, 126, 158, 0.2);
+        }
+
+        .login-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .login-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border-soft);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+            background: #fff;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 126, 158, 0.12);
+        }
+
+        .form-control::placeholder {
+            color: #c4b5ba;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 126, 158, 0.35);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            display: none;
+            background: #FFF0F0;
+            color: #E71D36;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            border: 1px solid rgba(231, 29, 54, 0.15);
+            animation: shake 0.4s ease;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-6px);
+            }
+
+            75% {
+                transform: translateX(6px);
+            }
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 20px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 36px 24px 28px;
+                border-radius: 20px;
+            }
+
+            .login-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="login-icon">🔐</div>
+            <h1 class="login-title">Login Admin</h1>
+            <p class="login-subtitle">Masuk untuk mengelola toko mupiebeads.id</p>
+
+            <div id="errorMessage" class="error-message">
+                Username atau password salah. Silakan coba lagi.
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Masukkan username" required
+                        autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Masukkan password" required
+                        autocomplete="off">
+                </div>
+                <button type="submit" class="btn-login" id="btnLogin">
+                    Masuk ke Dashboard
+                </button>
+            </form>
+
+            <a href="index.html" class="back-link">← Kembali ke Toko</a>
+        </div>
+    </div>
+
+    <script>
+        const users = [
+            { user: 'admin', pass: 'admin123' },
+            { user: 'maulana', pass: 'rahasia456' }
+        ];
+        const isValid = users.some(u => u.user === user && u.pass === pass);
+        const AUTH_KEY = 'mupie_admin_logged_in';
+
+        // Jika sudah login, langsung redirect ke admin
+        if (sessionStorage.getItem(AUTH_KEY) === 'true') {
+            window.location.href = 'admin.html';
+        }
+
+        const loginForm = document.getElementById('loginForm');
+        const errorMsg = document.getElementById('errorMessage');
+        const btnLogin = document.getElementById('btnLogin');
+
+        loginForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+
+            errorMsg.classList.remove('show');
+            btnLogin.disabled = true;
+            btnLogin.textContent = 'Memverifikasi...';
+
+            setTimeout(function () {
+                if (user === ADMIN_USER && pass === ADMIN_PASS) {
+                    sessionStorage.setItem(AUTH_KEY, 'true');
+                    btnLogin.textContent = 'Berhasil! ✓';
+                    btnLogin.style.background = 'linear-gradient(135deg, #2EC4B6, #25a99d)';
+                    setTimeout(function () {
+                        window.location.href = 'admin.html';
+                    }, 500);
+                } else {
+                    errorMsg.classList.add('show');
+                    btnLogin.disabled = false;
+                    btnLogin.textContent = 'Masuk ke Dashboard';
+                    document.getElementById('password').value = '';
+                    document.getElementById('password').focus();
+                }
+            }, 600);
+        });
+    </script>
+
+</body>
+
+</html>
